@@ -134,9 +134,8 @@ Este é um enum que representa a localização de um exercício. Ele é usado na
 - Uma **Routine** pertence a um **User**.
 - Uma **Routine** pode ter vários **Exercises**.
 - Um **Exercise** pertence a uma **Routine**.
-```
 
-```markdown
+
 ## 5.1.2. Interfaces
 
 ### IUserReadOnlyRepository
