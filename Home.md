@@ -366,9 +366,27 @@ public interface ILoggedUser
     public Task<User> User(); 
 }
 ```
+
+### IUnitOfWork
+```csharp
+namespace MyGeneralNotes.Domain.Repositories
+{
+    public interface IUnitOfWork
+    {
+        public Task Commit();
+    }
+}
+```
+Esta interface é responsável por definir um contrato para a unidade de trabalho. No padrão de design Repository, uma unidade de trabalho é responsável por agrupar todas as operações de persistência de dados em uma única transação. Isso garante que todas as operações sejam executadas com sucesso ou que nenhuma delas seja persistida no banco de dados. Ela contém o seguinte método:
+
+- **Commit()**: Este método é usado para confirmar todas as operações pendentes na unidade de trabalho e efetivar as mudanças no banco de dados. Ele geralmente é chamado após todas as operações de leitura e gravação terem sido concluídas com sucesso.
+
+O uso da interface `IUnitOfWork` ajuda a manter a consistência e a integridade dos dados, garantindo que as transações sejam tratadas de forma adequada e que as operações de persistência sejam executadas de maneira eficiente.
+
 Esta interface é usada para operações relacionadas ao usuário logado. Ela contém o seguinte método:
 - **User()**: Este método retorna um objeto User que representa o usuário atualmente logado. Ele permite recuperar as informações do usuário que está atualmente autenticado no sistema.
 
+## Encerramento do Domínio
 Esta seção cobriu detalhadamente a estrutura do domínio da nossa aplicação, incluindo as entidades, enums, interfaces e classes de extensão. Com essa compreensão sólida do domínio, estamos prontos para avançar para a próxima etapa, onde exploraremos a infraestrutura subjacente que suporta a lógica de negócios do nosso sistema.
 
 Na próxima página, abordaremos os detalhes da infraestrutura, incluindo acesso a dados, serviços externos e configurações de segurança. Vamos nos aprofundar nos aspectos técnicos que sustentam a funcionalidade do nosso aplicativo.
