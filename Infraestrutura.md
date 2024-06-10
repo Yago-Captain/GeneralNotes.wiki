@@ -1,4 +1,4 @@
-## Infraestrutura
+## MyGeneralNotes.Infrastructure
 
 Nesta seção, será explorado o diretório de Infraestrutura da aplicação, localizado dentro da pasta 'back' Aqui estão todas as implementações das interfaces definidas no domínio, bem como a camada de acesso a dados da aplicação. A infraestrutura é responsável por fornecer suporte técnico para a execução da lógica de negócios da aplicação, incluindo acesso a bancos de dados, serviços externos e outros recursos.
 
