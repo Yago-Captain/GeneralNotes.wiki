@@ -1,6 +1,6 @@
 ## Infraestrutura
 
-Nesta seção, exploraremos o diretório de Infraestrutura da nossa aplicação. Aqui estão todas as implementações das interfaces definidas no domínio, bem como a camada de acesso a dados da aplicação. A infraestrutura é responsável por fornecer suporte técnico para a execução da lógica de negócios da aplicação, incluindo acesso a bancos de dados, serviços externos e outros recursos.
+Nesta seção, será explorado o diretório de Infraestrutura da aplicação. Aqui estão todas as implementações das interfaces definidas no domínio, bem como a camada de acesso a dados da aplicação. A infraestrutura é responsável por fornecer suporte técnico para a execução da lógica de negócios da aplicação, incluindo acesso a bancos de dados, serviços externos e outros recursos.
 
 ### Camada de Acesso a Dados
 
@@ -563,7 +563,7 @@ namespace MyGeneralNotes.Infrastructure.DataAccess
     }
 }
 ```
-Esta classe implementa a interface `IUnitOfWork` e é responsável por gerenciar as operações de commit no contexto do banco de dados. Ela recebe uma instância de `MyGeneralNotesDbContext` através do construtor e armazena em um campo privado `_context`. O método `Commit` é assíncrono e chama `SaveChangesAsync` no contexto do banco de dados para persistir todas as alterações realizadas nas entidades durante a transação. Essa classe facilita a realização de transações e garante a consistência dos dados no banco de dados.\
+Esta classe implementa a interface `IUnitOfWork` e é responsável por gerenciar as operações de commit no contexto do banco de dados. Ela recebe uma instância de `MyGeneralNotesDbContext` através do construtor e armazena em um campo privado `_context`. O método `Commit` é assíncrono e chama `SaveChangesAsync` no contexto do banco de dados para persistir todas as alterações realizadas nas entidades durante a transação. Essa classe facilita a realização de transações e garante a consistência dos dados no banco de dados.
 
 ### DependencyInjectionExtension
 
