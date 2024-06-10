@@ -43,3 +43,6 @@ sistema.
 
 O primeiro subdiretório a ser abordado é o Domain, localizado dentro da pasta "back". Aqui reside o coração do nosso sistema, onde definimos as entidades essenciais, os contratos que regem a lógica do negócio e as interfaces que garantem a consistência e a segurança das operações.
 
+---
+
+[Próxima: MyGeneralNotes.Domain](Domain)
