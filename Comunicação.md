@@ -254,6 +254,7 @@ namespace MyGeneralNotes.Communication.Responses
     }
 }
 ```
+## Encerramento do diretório de Comunicação
 Essas classes de requisição e resposta são fundamentais para garantir uma comunicação eficaz e uma integração bem-sucedida entre os diferentes componentes da nossa aplicação. Elas fornecem uma maneira padronizada e consistente de trocar dados, facilitando o desenvolvimento, manutenção e escalabilidade do sistema.
 
 ---
