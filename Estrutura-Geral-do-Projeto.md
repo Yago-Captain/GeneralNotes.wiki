@@ -45,4 +45,4 @@ O primeiro subdiretório a ser abordado é o Domain, localizado dentro da pasta 
 
 ---
 
-[Próxima: MyGeneralNotes.Domain](Domain)
+[Próxima: MyGeneralNotes.Domain](Dominio)
