@@ -1,18 +1,39 @@
+## 5.1. Estrutura do Projeto
 
-# 5. Estrutura do Projeto
+Primeiramente, apresento a estrutura principal das bibliotecas de classes, diretórios e arquivos da nossa aplicação. Abaixo está uma imagem que representa todas elas:
 
-Primeiramente, devo apresentar a estrutura principal das bibliotecas de classes, diretórios e arquivos da nossa aplicação. Aqui está uma imagem que representa todas elas:
+![Estrutura dos diretórios do projeto](link-da-imagem)
 
 **Figura 2 - Estrutura dos diretórios do projeto**
 
 *Fonte: Autoria própria*
 
-- **src**: Este diretório contém o código-fonte do projeto, bibliotecas de classes, diretórios, etc.
-- **back**: Este diretório contém o backend da aplicação. Ele contém vários subdiretórios, que são:
+A estrutura do projeto está organizada da seguinte maneira:
 
-## 5.1. MyGeneralNotes.Domain
+- **src**: Este diretório contém o código-fonte do projeto, incluindo bibliotecas de classes, diretórios e outros arquivos necessários para o funcionamento da aplicação.
+- **back**: Este diretório contém o backend da aplicação, que está dividido em vários subdiretórios, cada um responsável por diferentes aspectos da lógica de negócios e da infraestrutura do sistema.
 
-Esta biblioteca de classes contém as entidades e enums do seu domínio, bem como interfaces que definem contratos para a lógica do usuário, rotinas de exercícios e questões de segurança. Ela também contém classes de extensão que fornecem funcionalidades adicionais que são usadas em todo o domínio.
+### Subdiretórios Principais
+
+Cada subdiretório no `back` possui uma função específica na arquitetura da aplicação:
+
+#### MyGeneralNotes.Domain
+
+Este subdiretório contém as entidades, enums e interfaces do domínio. Ele é fundamental para modelar o problema de negócio que a aplicação se propõe a resolver. Aqui, cada classe e interface tem um propósito específico:
+
+- **Entidades e Enums**: As entidades capturam os objetos principais que a aplicação gerencia, enquanto os enums ajudam a restringir os valores que certos atributos das entidades podem ter, tornando o código mais seguro e fácil de manter.
+- **Interfaces**: As interfaces definem contratos para a lógica do usuário, rotinas de exercícios e questões de segurança. Elas são usadas para garantir que a implementação siga um conjunto específico de métodos e propriedades.
+
+### Detalhamento dos Componentes
+
+Nos próximos tópicos, detalharei cada classe e interface dentro do diretório `MyGeneralNotes.Domain`. A seguir, você encontrará uma explicação sobre o propósito de cada componente e como eles se inter-relacionam para formar a lógica do domínio da aplicação:
+
+- **Entidades**: Classes que representam os principais objetos do sistema, como `User`, `Routine` e `Exercise`.
+- **Enums**: Tipos enumerados que ajudam a definir valores fixos para certos atributos, como `DayOfWeek` e `ExerciseLocation`.
+- **Interfaces**: Contratos que definem as operações permitidas em entidades específicas, como `IUserReadOnlyRepository` e `IRoutineWriteOnlyRepository`.
+- **Classes de Extensão**: Métodos adicionais que estendem as funcionalidades de tipos básicos, como `StringExtension` e `BooleanExtension`.
+
+A seguir, apresentarei cada um desses componentes em detalhes, começando pelas entidades e enums, seguidos das interfaces e, finalmente, as classes de extensão.
 
 ### 5.1.1. Entidades e Enums
 
@@ -129,12 +150,74 @@ public enum ExerciseLocation
 ```
 Este é um enum que representa a localização de um exercício. Ele é usado na classe Exercise para indicar onde o exercício deve ser realizado.
 
-## Relações entre as Classes
-- Um **User** pode ter várias **Routines**.
-- Uma **Routine** pertence a um **User**.
-- Uma **Routine** pode ter vários **Exercises**.
-- Um **Exercise** pertence a uma **Routine**.
+### Relações entre as Entidades
 
+As entidades no domínio da aplicação MyGeneralNotes estão inter-relacionadas para refletir a estrutura e as regras do domínio de negócios. Aqui estão os principais relacionamentos entre as entidades:
+
+1. **User e Routine**:
+   - Um **User** pode ter várias **Routines**. Isso significa que um único usuário pode criar e gerenciar múltiplas rotinas de exercícios.
+   - Uma **Routine** pertence a um **User**. Cada rotina é associada a um usuário específico através da propriedade `UserId`, que atua como uma chave estrangeira ligando a rotina ao seu respectivo usuário.
+
+2. **Routine e Exercise**:
+   - Uma **Routine** pode ter vários **Exercises**. Isso significa que cada rotina pode incluir uma lista de diferentes exercícios que devem ser realizados.
+   - Um **Exercise** pertence a uma **Routine**. Cada exercício está associado a uma rotina específica através da propriedade `RoutineId`, que atua como uma chave estrangeira ligando o exercício à sua rotina correspondente.
+
+
+### Explicação Detalhada das Relações
+
+- **User e Routine**:
+  - **User**: Representa um usuário do sistema, contendo informações como nome, e-mail, senha e um identificador único.
+  - **Routine**: Representa uma rotina de exercícios, que inclui um nome, dia da semana em que deve ser realizada, uma lista de exercícios e o identificador do usuário a quem pertence.
+
+- **Routine e Exercise**:
+  - **Routine**: Além de estar associada a um usuário, uma rotina contém uma lista de exercícios (`Exercises`) que descrevem as atividades a serem realizadas.
+  - **Exercise**: Cada exercício inclui detalhes como nome, localização, carga, repetições, tempo de descanso, equipamento necessário e uma descrição. Está vinculado a uma rotina específica através da propriedade `RoutineId`.
+
+### Diagrama de Relações
+
+Aqui está um resumo visual das relações:
+
+```plaintext
+User (1) -------------- (N) Routine
+Routine (1) ----------- (N) Exercise
+```
+
+- **User**: 1 -> N -> **Routine**
+  - Um usuário pode ter múltiplas rotinas.
+- **Routine**: 1 -> N -> **Exercise**
+  - Uma rotina pode incluir múltiplos exercícios.
+
+Com essas relações, a estrutura da aplicação pode gerenciar usuários e suas respectivas rotinas de exercícios, onde cada rotina possui uma série de exercícios detalhados.
+
+### 5.1.2. Classes de Extensão
+
+#### StringExtension
+```csharp
+using System.Diagnostics.CodeAnalysis;
+
+namespace MyGeneralNotes.Domain.Extensions;
+
+public static class StringExtension
+{
+    public static bool NotEmpty([NotNullWhen(true)] this string? value) => string.IsNullOrEmpty(value).IsFalse();
+}
+```
+Esta classe estática contém o seguinte método de extensão:
+
+- **NotEmpty(this string? value)**: Este método verifica se uma string fornecida não está vazia. Ele usa o método `IsNullOrEmpty` da classe `string` para verificar se a string é nula ou vazia e então chama o método `IsFalse` para inverter o resultado. Se a string não estiver vazia, o método retorna `true`; caso contrário, retorna `false`.
+
+#### BooleanExtension
+```csharp
+namespace MyGeneralNotes.Domain.Extensions;
+
+public static class BooleanExtension
+{
+    public static bool IsFalse(this bool value) => !value;
+}
+```
+Esta classe estática contém o seguinte método de extensão:
+
+- **IsFalse(this bool value)**: Este método inverte o valor booleano fornecido. Se o valor for `true`, o método retorna `false`; se o valor for `false`, o método retorna `true`.
 
 ## 5.1.2. Interfaces
 
@@ -285,5 +368,11 @@ public interface ILoggedUser
 ```
 Esta interface é usada para operações relacionadas ao usuário logado. Ela contém o seguinte método:
 - **User()**: Este método retorna um objeto User que representa o usuário atualmente logado. Ele permite recuperar as informações do usuário que está atualmente autenticado no sistema.
-```
-```
+
+Esta seção cobriu detalhadamente a estrutura do domínio da nossa aplicação, incluindo as entidades, enums, interfaces e classes de extensão. Com essa compreensão sólida do domínio, estamos prontos para avançar para a próxima etapa, onde exploraremos a infraestrutura subjacente que suporta a lógica de negócios do nosso sistema.
+
+Na próxima página, abordaremos os detalhes da infraestrutura, incluindo acesso a dados, serviços externos e configurações de segurança. Vamos nos aprofundar nos aspectos técnicos que sustentam a funcionalidade do nosso aplicativo.
+
+---
+
+[Próxima: Infraestrutura](link-para-a-proxima-pagina)
