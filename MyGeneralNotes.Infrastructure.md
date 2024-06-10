@@ -1,6 +1,6 @@
 ## Infraestrutura
 
-Nesta seção, será explorado o diretório de Infraestrutura da aplicação. Aqui estão todas as implementações das interfaces definidas no domínio, bem como a camada de acesso a dados da aplicação. A infraestrutura é responsável por fornecer suporte técnico para a execução da lógica de negócios da aplicação, incluindo acesso a bancos de dados, serviços externos e outros recursos.
+Nesta seção, será explorado o diretório de Infraestrutura da aplicação, localizado dentro da pasta 'back' Aqui estão todas as implementações das interfaces definidas no domínio, bem como a camada de acesso a dados da aplicação. A infraestrutura é responsável por fornecer suporte técnico para a execução da lógica de negócios da aplicação, incluindo acesso a bancos de dados, serviços externos e outros recursos.
 
 ### Camada de Acesso a Dados
 
@@ -673,3 +673,6 @@ Esta classe estática é responsável por centralizar a configuração e registr
 6. **AddLoggedUser:** Este método adiciona o serviço `ILoggedUser` ao contêiner de injeção de dependência. Ele instancia uma nova instância de `LoggedUser`.
    
 7. **AddTokens:** Este método adiciona os serviços `IAccessTokenGenerator` e `IAccessTokenValidator` ao contêiner de injeção de dependência. Ele usa o tempo de vida do token e a chave de assinatura da configuração para criar novas instâncias de `JwtTokenGenerator` e `JwtTokenValidator`.
+
+
+
