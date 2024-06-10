@@ -83,3 +83,14 @@ Aqui está a representação da classe `MessagesException.resx`, que contém men
 | WEIGHT_STUDENT_IN_BLANK     | The student's weight must be informed.                       |
 
 Essas mensagens são usadas para fornecer detalhes específicos sobre os erros ao lançar as exceções correspondentes.
+
+
+## Encerramento do Diretório de Exceções
+
+Nesta seção, foi apresentado em detalhes o diretório de Exceções da aplicação, onde estão contidas todas as classes de exceção personalizadas utilizadas no sistema. As exceções desempenham um papel crucial no tratamento de erros e na comunicação de problemas específicos que podem ocorrer durante a execução do programa. Este diretório é responsável por organizar e manter todas as classes de exceção personalizadas, cada uma representando um tipo específico de erro ou condição inesperada.
+
+Essas exceções e mensagens de erro são essenciais para garantir uma gestão eficaz de erros e exceções em toda a aplicação, proporcionando uma experiência de usuário mais informativa e amigável durante o uso da aplicação.
+
+---
+
+[Próxima: MyGeneralNotes.Communication](Comunicação)
