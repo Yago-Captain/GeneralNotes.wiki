@@ -675,4 +675,36 @@ Esta classe estática é responsável por centralizar a configuração e registr
 7. **AddTokens:** Este método adiciona os serviços `IAccessTokenGenerator` e `IAccessTokenValidator` ao contêiner de injeção de dependência. Ele usa o tempo de vida do token e a chave de assinatura da configuração para criar novas instâncias de `JwtTokenGenerator` e `JwtTokenValidator`.
 
 
+Entendido! Aqui está o encerramento do diretório de infraestrutura, seguindo o modelo que você forneceu:
 
+---
+
+## Encerramento do Diretório de Infraestrutura
+
+Neste tópico, foi explorado em detalhes o diretório de Infraestrutura da nossa aplicação, localizado dentro da pasta 'back'. Este diretório descreve a implementação técnica dos componentes que dão suporte à execução da lógica de negócios da nossa aplicação, incluindo acesso a bancos de dados, serviços externos e outros recursos.
+
+Ao longo desta documentação, foi examinado os seguintes aspectos fundamentais da infraestrutura:
+
+### Camada de Acesso a Dados
+
+Na camada de Infraestrutura, encontramos os componentes responsáveis pelo acesso a dados da aplicação. Isso inclui a classe `MyGeneralNotesDbContext`, que representa o contexto do Entity Framework Core e fornece acesso aos conjuntos de entidades, gerenciamento de transações e mapeamento objeto-relacional.
+
+Além disso, foi demonstrado os repositórios de dados, como `UserRepository` e `RoutineRepository`, que implementam as interfaces definidas no domínio e são responsáveis por interagir com o banco de dados para realizar operações relacionadas às entidades do sistema.
+
+### Segurança
+
+No que diz respeito à segurança, verificamos classes como `Sha512Encrypter` para criptografar senhas de forma segura e `JwtTokenGenerator` e `JwtTokenValidator` para gerar e validar tokens de acesso JWT, garantindo a autenticação e autorização adequadas em nossa aplicação.
+
+### Gerenciamento de Migrações
+
+Para manter a consistência do esquema do banco de dados ao longo do tempo, foi utilizado o FluentMigrator para gerenciar migrações de banco de dados de forma eficiente. A classe `DatabaseMigration` é responsável por criar o banco de dados (se ainda não existir) e executar migrações pendentes.
+
+### Outras Implementações
+
+Além disso, foi explorado outras implementações importantes, como `LoggedUser`, que fornece funcionalidades relacionadas ao usuário logado, e `UnitOfWork`, que gerencia as operações de commit no contexto do banco de dados.
+
+Com uma compreensão sólida do diretório de Infraestrutura, será apresentada a próxima etapa, onde será exposta a camada de Exceções da aplicação. Esta camada descreve como lidamos com erros e exceções em toda a aplicação, garantindo uma experiência confiável para os usuários finais.
+
+---
+
+[Próxima: MyGeneralNotes.Exceptions](Exceções)
