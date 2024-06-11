@@ -372,4 +372,4 @@ Na próxima página, abordaremos os detalhes da infraestrutura, incluindo acesso
 
 ---
 
-[Próxima: MyGeneralNotes.Infrastructure](MyGeneralNotes.Infrastructure)
+[Próxima: MyGeneralNotes.Infrastructure](Infraestrutura)
