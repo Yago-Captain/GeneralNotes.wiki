@@ -2,7 +2,7 @@
 
 ## Introdução
 
-Bem-vindo à página inicial da wiki do GeneralNotes! Aqui você encontrará informações essenciais sobre nosso projeto de API para rotinas de exercícios físicos, desde uma visão geral até detalhes técnicos sobre suas diferentes partes.
+Bem-vindo à página inicial da wiki do GeneralNotes! Aqui você encontrará informações essenciais sobre o projeto da API para rotinas de exercícios físicos, desde uma visão geral até detalhes técnicos sobre suas diferentes partes.
 
 O MyGeneralNotes é uma plataforma destinada a facilitar a organização e o acompanhamento de rotinas de exercícios físicos, proporcionando uma maneira eficiente e intuitiva de planejar e registrar atividades físicas. Desenvolvido com tecnologias modernas e boas práticas de programação, o GeneralNotes oferece uma experiência única aos usuários, combinando funcionalidades poderosas com uma interface amigável.
 
