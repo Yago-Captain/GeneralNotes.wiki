@@ -268,7 +268,7 @@ Aqui está uma explicação das principais seções e configurações dentro des
 
 - **Settings**: Esta seção contém configurações personalizadas específicas do aplicativo. No exemplo fornecido, existem configurações para senhas adicionais e JWT (JSON Web Token).
   
-  - **Password**: Aqui, é definida uma configuração adicional de senha chamada `AdditionalKey`, que provavelmente é usada para complementar a segurança das senhas no aplicativo.
+  - **Password**: Aqui, é definida uma configuração adicional de senha chamada `AdditionalKey`, que é usada para complementar a segurança das senhas no aplicativo.
   
   - **Jwt**: Nesta parte, estão as configurações relacionadas aos JWTs. `SigninKey` define a chave usada para assinar os tokens JWT. `TokenLifeTime` define o tempo de vida dos tokens JWT em segundos.
 
