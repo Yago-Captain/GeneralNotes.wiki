@@ -965,7 +965,7 @@ A classe `DependencyInjectionExtension` é responsável por configurar a injeç�
 - **AddUseCases(IServiceCollection services):**
   - Este método adiciona todas as classes de caso de uso ao container de injeção de dependência. Cada caso de uso é registrado com o ciclo de vida Scoped, o que significa que uma instância será criada por solicitação.
 
-Essas classes de caso de uso, validadores e configurações de mapeamento são os pilares fundamentais que sustentam a lógica central de nossa aplicação. Elas desempenham um papel crucial na manipulação eficaz dos dados, garantindo uma comunicação fluida entre os diversos componentes do sistema. Além disso, fornecem uma base sólida para o desenvolvimento, manutenção e expansão contínua do nosso projeto.
+Essas classes de caso de uso, validadores e configurações de mapeamento são os pilares fundamentais que sustentam a lógica central de nossa aplicação. Elas desempenham um papel crucial na manipulação eficaz dos dados, garantindo uma comunicação fluida entre os diversos componentes do sistema. Além disso, fornecem uma base sólida para o desenvolvimento, manutenção e expansão contínua do projeto.
 
 Com uma estrutura bem definida e padrões consistentes, esses elementos simplificam não apenas o fluxo de trabalho dos desenvolvedores, mas também a compreensão e colaboração em equipe. Ao adotar essas práticas, estamos investindo na robustez e na adaptabilidade da aplicação, preparando-a para enfrentar os desafios futuros.
 
