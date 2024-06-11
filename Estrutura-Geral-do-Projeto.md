@@ -2,11 +2,16 @@
 
 Primeiramente, apresento a estrutura principal das bibliotecas de classes, diretórios e arquivos da nossa aplicação. Abaixo está uma imagem que representa todas elas:
 
-![Estrutura dos diretórios do projeto](link-da-imagem)
+- src
+  - back
+    - MyGeneralNotes.API
+    - MyGeneralNotes.Application
+    - MyGeneralNotes.Domain
+    - MyGeneralNotes.Infrastructure
+  - shared
+    - MyGeneralNotes.Communication
+    - MyGeneralNotes.Exceptions
 
-**Figura 2 - Estrutura dos diretórios do projeto**
-
-*Fonte: Autoria própria*
 
 A estrutura do projeto está organizada da seguinte maneira:
 
