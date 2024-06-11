@@ -12,4 +12,4 @@ O GeneralNotes é uma iniciativa de código aberto desenvolvida por uma comunida
 
 Se você é novo no GeneralNotes ou já é um usuário experiente, esta wiki é o seu guia definitivo para explorar todas as facetas do projeto. Não hesite em contatar caso tenha alguma dúvida ou sugestão!
 
-Prossiga para a Estrutura do nosso projeto e boa leitura! [Estrutura Geral do Projeto](Estrutura Geral do Projeto)
+Prossiga para a Estrutura do nosso projeto e boa leitura!: [Estrutura Geral do Projeto](Estrutura Geral do Projeto)
